@@ -142,8 +142,11 @@ export async function PUT(req: NextRequest) {
     }
 
     // Role-based authorization
+    const appStudentId = String((application.student as any)?._id || application.student);
+    const appReferredById = application.referredBy ? String((application.referredBy as any)?._id || application.referredBy) : null;
+
     if (session.role === "student") {
-      if (String(application.student) !== session.userId) {
+      if (appStudentId !== String(session.userId)) {
         return NextResponse.json({ error: "Forbidden: You do not have permissions to modify this application" }, { status: 403 });
       }
       // Students can only update documents
@@ -154,7 +157,7 @@ export async function PUT(req: NextRequest) {
         application.documents = Array.isArray(documents) ? documents : [];
       }
     } else if (session.role === "counselor") {
-      if (String(application.referredBy) !== session.userId) {
+      if (appReferredById !== String(session.userId)) {
         return NextResponse.json({ error: "Forbidden: You do not have permissions to manage this application" }, { status: 403 });
       }
       const oldStatus = application.status;

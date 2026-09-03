@@ -113,9 +113,11 @@ export default function Navbar() {
                         after:absolute after:bottom-0 after:left-0 after:h-[2px] after:rounded-full after:bg-secondary after:transition-all after:duration-300
                         ${
                           isActive
-                            ? "text-white font-semibold after:w-full"
+                            ? scrolled
+                              ? "text-emerald-700 font-bold after:w-full"
+                              : "text-white font-bold after:w-full"
                             : scrolled
-                            ? "text-muted-foreground hover:text-primary after:w-0 hover:after:w-full"
+                            ? "text-slate-600 hover:text-emerald-700 after:w-0 hover:after:w-full"
                             : "text-white/80 hover:text-white after:w-0 hover:after:w-full"
                         }`}
                     >
@@ -131,13 +133,20 @@ export default function Navbar() {
               <div className="flex items-center gap-4">
                 {user ? (
                   <div className="flex items-center gap-3">
-                    <span className="text-xs font-semibold text-muted-foreground flex items-center gap-1">
+                    <Link
+                      href={user.role === "admin" || user.role === "counselor" ? "/admin" : "/dashboard"}
+                      className={`text-xs font-bold px-3 py-1.5 rounded-lg border flex items-center gap-1.5 transition-colors ${
+                        scrolled
+                          ? "bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100"
+                          : "bg-white/10 text-white border-white/20 hover:bg-white/20"
+                      }`}
+                    >
                       <User className="h-3.5 w-3.5" />
-                      {user.name.split(" ")[0]}
-                    </span>
+                      {user.role === "admin" ? "Admin Portal" : user.role === "counselor" ? "Agent Portal" : "Dashboard"}
+                    </Link>
                     <button
                       onClick={handleLogout}
-                      className="p-2 text-muted-foreground hover:text-red-505 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                      className="p-2 text-muted-foreground hover:text-red-500 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                       title="Log Out"
                     >
                       <LogOut className="h-4 w-4" />
@@ -207,12 +216,19 @@ export default function Navbar() {
                       {user.role}
                     </span>
                   </div>
+                  <Link
+                    href={user.role === "admin" || user.role === "counselor" ? "/admin" : "/dashboard"}
+                    onClick={() => setIsOpen(false)}
+                    className="block text-center py-2.5 text-base font-semibold text-emerald-700 bg-emerald-50 rounded-lg hover:bg-emerald-100 transition-colors"
+                  >
+                    Go to {user.role === "admin" ? "Admin Portal" : user.role === "counselor" ? "Agent Portal" : "Student Dashboard"}
+                  </Link>
                   <button
                     onClick={() => {
                       setIsOpen(false);
                       handleLogout();
                     }}
-                    className="w-full text-center py-2.5 text-base font-semibold text-red-500 hover:bg-slate-105 dark:hover:bg-slate-800 rounded-lg flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="w-full text-center py-2.5 text-base font-semibold text-red-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <LogOut className="h-4 w-4" />
                     Sign Out

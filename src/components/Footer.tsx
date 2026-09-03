@@ -187,7 +187,16 @@ export default function Footer() {
  
         {/* Footer Bottom */}
         <div className="mt-16 pt-8 border-t border-slate-800 text-center flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-500">
-          <p>© 2026 Global Peak Consultancy Ltd. All rights reserved.</p>
+          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-3 text-center sm:text-left">
+            <p>© 2026 Global Peak Consultancy Ltd. All rights reserved.</p>
+            <span className="hidden sm:inline text-slate-700">|</span>
+            <p className="text-slate-400">
+              Made by <span className="font-bold text-white">FrontalMinds</span> — If you&apos;d like to own a website, call{" "}
+              <a href="tel:08104827838" className="font-bold text-secondary hover:underline">
+                08104827838
+              </a>
+            </p>
+          </div>
           <div className="flex gap-6">
             <Link href="/privacy" className="hover:text-secondary">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-secondary">Terms of Service</Link>

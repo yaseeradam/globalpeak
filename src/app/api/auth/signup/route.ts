@@ -32,7 +32,8 @@ export async function POST(req: NextRequest) {
 
     // Determine role (check if admin code matches process.env.ADMIN_PASSCODE)
     let role: "student" | "counselor" | "admin" = "student";
-    if (adminCode && adminCode === (process.env.ADMIN_PASSCODE || "12345")) {
+    const requiredAdminPasscode = process.env.ADMIN_PASSCODE;
+    if (adminCode && requiredAdminPasscode && adminCode === requiredAdminPasscode) {
       role = "admin";
     } else if (targetRole === "counselor") {
       role = "counselor";

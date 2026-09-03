@@ -106,7 +106,8 @@ export async function verifyAdmin(req: NextRequest): Promise<any | null> {
 
   // 2. Fallback to passcode header for legacy/passcode verification
   const passcode = req.headers.get("x-admin-passcode");
-  if (passcode && passcode === process.env.ADMIN_PASSCODE) {
+  const adminSecret = process.env.ADMIN_PASSCODE;
+  if (adminSecret && passcode && passcode === adminSecret) {
     // Return a mock admin user session
     return {
       userId: "legacy_admin",
@@ -134,7 +135,8 @@ export async function verifyStaff(req: NextRequest): Promise<any | null> {
 
   // 2. Fallback to passcode header for legacy validation
   const passcode = req.headers.get("x-admin-passcode");
-  if (passcode && passcode === process.env.ADMIN_PASSCODE) {
+  const adminSecret = process.env.ADMIN_PASSCODE;
+  if (adminSecret && passcode && passcode === adminSecret) {
     return {
       userId: "legacy_admin",
       email: "admin@globalpeak.com",
