@@ -2,6 +2,13 @@ const fs = require("fs");
 const path = require("path");
 const mongoose = require("mongoose");
 const crypto = require("crypto");
+const dns = require("dns");
+
+try {
+  dns.setServers(["8.8.8.8", "8.8.4.4"]);
+} catch (e) {
+  // Ignore DNS set errors if unsupported
+}
 
 // Parse .env.local file manually to avoid dependency issues
 try {
